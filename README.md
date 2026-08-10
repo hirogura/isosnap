@@ -85,6 +85,28 @@ sudo rm -rf /opt/isosnap
 
 > 注意: 作成済みの ISO は `/home/eggs` に保存されています。必要に応じて先に退避してください。
 
+## トラブルシューティング
+
+### Live 起動後にデスクトップの「Install」アイコンが実行できない
+
+GNOME などのデスクトップ環境では、セキュリティ上の理由から「信頼されていない `.desktop` ファイル」は実行を拒否されます。「右クリック → 起動を許可」を選んでも許可にならない場合は、以下のいずれかで回避できます。
+
+- **GUI インストーラー (Calamares) をターミナルから直接起動**
+  ```bash
+  sudo calamares
+  ```
+- **テキスト版インストーラー (Krill) を使う**
+  ```bash
+  sudo eggs install
+  ```
+- **アイコンを手動で信頼する** (その後ログアウト → 再ログイン、または F5 でリフレッシュ)
+  ```bash
+  chmod +x ~/Desktop/install-*.desktop
+  gio set ~/Desktop/install-*.desktop metadata::trusted true
+  ```
+
+> 参考: Penguins-Eggs の更新版はこの問題を自動対処している場合があります。`sudo apt-get update && sudo apt-get install --only-upgrade penguins-eggs` で更新してから ISO を作り直すと解消される可能性があります。
+
 ## ライセンス
 
 このプロジェクトは [MIT License](LICENSE) の下で公開されています。詳細は [LICENSE](LICENSE) を参照してください。
